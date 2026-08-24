@@ -6,15 +6,13 @@ let numOfSquares = 16;
 function createSquares() {
 
     container.innerHTML = "";
+    container.style.gridTemplateColumns = `repeat(${numOfSquares}, 1fr)`;
+    container.style.gridTemplateRows = `repeat(${numOfSquares}, 1fr)`;
 
     const totalSquares = numOfSquares * numOfSquares;
-    const boardSize = container.clientWidth;
-    const sizeOfSquares = boardSize / numOfSquares;
     for (let i = 1; i <= totalSquares; i++) {
 
         const square = document.createElement("div");
-        square.style.width = `${sizeOfSquares}px`;
-        square.style.height = `${sizeOfSquares}px`;
         square.style.border = "2px solid black"
         square.style.boxSizing = "border-box"
 
