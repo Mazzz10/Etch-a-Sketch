@@ -8,7 +8,8 @@ function createSquares() {
     container.innerHTML = "";
 
     const totalSquares = numOfSquares * numOfSquares;
-    const sizeOfSquares = 960 / numOfSquares;
+    const boardSize = container.clientWidth;
+    const sizeOfSquares = boardSize / numOfSquares;
     for (let i = 1; i <= totalSquares; i++) {
 
         const square = document.createElement("div");
@@ -47,5 +48,6 @@ function newSquares() {
 }
 
 btn.addEventListener("click", newSquares);
+window.addEventListener("resize", createSquares);
 
 createSquares();
