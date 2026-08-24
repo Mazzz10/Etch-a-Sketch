@@ -14,9 +14,18 @@ function createSquares() {
         const square = document.createElement("div");
         square.style.width = `${sizeOfSquares}px`;
         square.style.height = `${sizeOfSquares}px`;
-        square.style.border = "2px solid red"
+        square.style.border = "2px solid black"
         square.style.boxSizing = "border-box"
 
+        square.addEventListener("mouseenter", function() {
+        // Generate random RGB values between 0 and 255
+        const randomRed = Math.floor(Math.random() * 256);
+        const randomGreen = Math.floor(Math.random() * 256);
+        const randomBlue = Math.floor(Math.random() * 256);
+
+        // Apply the random color
+        square.style.backgroundColor = `rgb(${randomRed}, ${randomGreen}, ${randomBlue})`;
+    });
 
         container.appendChild(square);
 
